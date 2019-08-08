@@ -80,3 +80,113 @@ void OnPressListener::onLongPressEnd(ObjectButton &button) {
     // Do some action after long press has started
 }
 ```
+
+## Register a listener
+Now when you have a listener, you can finally register it to receive events.
+
+```cpp
+// Create an ObjectButton instance
+ObjectButton button = ObjectButton(...);
+
+/* 
+ * Assign some listeners to the button
+ * If you don't assign a listener, specific event won't be reported.
+ */
+OnClickListener onClickListener = OnClickListener();
+button.setOnClickListener(onClickListener);
+
+OnDoubleClickListener onDoubleClickListener = OnDoubleClickListener();
+button.setOnDoubleClickListener(onDoubleClickListener);
+
+OnPressListener onPressListener = OnPressListener();
+button.setOnPressListener(onPressListener);
+
+// Optionally, set additional attributes for the button
+button.setDebounceTicks(10);
+...
+
+```
+
+## Object composition
+Having an listener as a C++ object allows us to initialize `ObjectButton` instance internally inside this listener and encapsulate the button in internal logic of the listener. Here is a recommended approach to use.
+
+```cpp
+#include <ObjectButton.h>
+#include <interfaces/IOnClickListener.h>
+
+class OnClickListener : private virtual IOnClickListener {
+public:
+    // Initialize the listener
+    void init();
+
+    // Update the listener
+    void update();
+    ....
+
+private:
+    // Store button object internally
+    ObjectButton button = ObjectButton(INPUT_PIN);
+    ...
+};
+
+void OnClickListener::init() {
+    button.setDebounceTicks(10);
+    button.setOnClickListener(this);
+}
+
+void OnClickListener::update() {
+    button.tick();
+}
+
+/* Create a listener instance, which will internally
+   initialize a button */
+OnClickListener onClickListener = OnClickListener();
+
+void setup() {
+    // Setup logic encapsulated inside object
+    onClickListener.init();
+}
+
+void loop() {
+    /* Update logic encapsulated inside object;
+       internally button.onTick() method is called */
+    onClickListener.update();
+}
+
+```
+
+## Create a composite listener
+If you want to receive `onClick` events, but also `onPress` events, you could implement just one listener. This will inherit both from `IOnClickListener` and `IOnPressListener` classes. Here is an example of an listener, which is able to receive all kinds of events.
+
+```cpp
+#include <ObjectButton.h>
+#include <interfaces/IOnClickListener.h>
+#include <interfaces/IOnDoubleClickListener.h>
+#include <interfaces/IOnPressListener.h>
+
+class CompositeListener : private virtual IOnClickListener,
+                          private virtual IOnDoubleClickListener, private virtual IOnPressListener {
+public:
+    CompositeListener() = default;
+    ...
+
+private:
+    // Implement methods from all inherited classes
+    void onClick(ObjectButton &button) override;
+
+    void onDoubleClick(ObjectButton &button) override;
+
+    void onPress(ObjectButton &button) override;
+    ....
+};
+
+...
+
+// Register a listener for all events
+ObjectButton button = ObjectButton(...);
+CompositeListener listener = CompositeListener();
+
+button.setOnClickListener(this);
+button.setOnDoubleClickListener(this);
+button.setOnPressListener(this);
+```
