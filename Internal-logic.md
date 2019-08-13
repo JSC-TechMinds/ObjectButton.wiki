@@ -1,6 +1,6 @@
 Our library uses ["pseudo multi-tasking"](https://learn.adafruit.com/multi-tasking-the-arduino-part-1/overview) approach. Instead of using costly functions like `delay()`, ObjectButton does its job very quickly and instead of waiting, it will remember its last state. Next time it will resume from that state.
 
-To accomplish this, we have implemented an internal state machine. To keep this state machine up-to-date, you need to periodically call `ObjectButton#tick()` method. Ideally, do it in your Arduino `loop()` function like this:
+To accomplish this, we have implemented an internal state machine. To keep this state machine up-to-date, you need to periodically call `ObjectButton#tick()` function. Ideally, do it in your Arduino `loop()` function like this:
 ```cpp
 ObjectButton button = ObjectButton(...);
 
@@ -18,10 +18,10 @@ Our state machine can transition into following states:
 - BUTTON_RELEASED
 - BUTTON_DOUBLE_CLICKED
 
-Each time a `tick()` method is called, internally we'll capture a timestamp using `millis()`. When a button is pressed, we'll store that value. Next time our state machine is updated, we'll calculate a time difference between current time and time of recorded button press. From this difference we can determine all supported button actions.
+Each time a `tick()` function is called, internally we'll capture a timestamp using `millis()`. When a button is pressed, we'll store that value. Next time our state machine is updated, we'll calculate a time difference between current time and time of recorded button press. From this difference we can determine all supported button actions.
 
 ## Events
-When our library detects certain event, it will notify respective listener (if registered) by calling its callback method.
+When our library detects certain event, it will notify respective listener (if registered) by calling its callback function.
 
 ### Press event
 Press event is detected, when a user presses a button and holds the button for longer than `debounceTick` interval.

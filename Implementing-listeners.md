@@ -1,10 +1,10 @@
-In order to use our library, user needs to implement a listener and register for events. When an event occurs, our library will call one of methods implemented by an user to do some specific action.
+In order to use our library, user needs to implement a listener and register for events. When an event occurs, our library will call one of the functions implemented by an user to do some specific action.
 
 ## Create a listener
-As a part of our library, we've created several abstract classes, representing interfaces to be implemented by an user. These interfaces represent an API (a contract), so that there's a guarantee that an object registered as a listener does provide all the required methods.
+As a part of our library, we've created several abstract classes, representing interfaces to be implemented by an user. These interfaces represent an API (a contract), so that there's a guarantee that an object registered as a listener does provide all the required member functions.
 
 ### Create an OnClickListener
-To create an listener, which is able to receive `OnClick` events, create a class, which inherits from `IOnClickListener` interface and provide implementation for an `onClick(...)` callback method, i.e.:
+To create an listener, which is able to receive `OnClick` events, create a class, which inherits from `IOnClickListener` interface and provide implementation for an `onClick(...)` callback function, i.e.:
 ```cpp
 #include <ObjectButton.h>
 #include <interfaces/IOnClickListener.h>
@@ -25,7 +25,7 @@ void OnClickListener::onClick(ObjectButton &button) {
 ```
 
 ### Create an OnDoubleClickListener
-Very similarily, to create an listener, which is able to receive `OnDoubleClick` events, create a class, which inherits from `IOnDoubleClickListener` interface and provide implementation for an `onDoubleClick(...)` callback method, i.e.:
+Very similarily, to create an listener, which is able to receive `OnDoubleClick` events, create a class, which inherits from `IOnDoubleClickListener` interface and provide implementation for an `onDoubleClick(...)` callback function, i.e.:
 ```cpp
 #include <ObjectButton.h>
 #include <interfaces/IOnClickListener.h>
@@ -46,9 +46,9 @@ void OnDoubleClickListener::onDoubleClick(ObjectButton &button) {
 ```
 
 ### Create an OnPressListener
-Finally, to create an listener, which is able to receive `OnPress`, `OnRelease`, `OnLongPressStart` and `OnLongPressEnd` events, create a class, which inherits from `IOnPressListener` interface and provide implementation for methods defined in the `OnPressListener`.
+Finally, to create an listener, which is able to receive `OnPress`, `OnRelease`, `OnLongPressStart` and `OnLongPressEnd` events, create a class, which inherits from `IOnPressListener` interface and provide implementation for member functions defined in the `OnPressListener`.
 
-*Note: If you are not interested in some of the events received by this listener, you could provide void implementation of a specific callback method. See an example below.*
+*Note: If you are not interested in some of the events received by this listener, you could provide void implementation of a specific callback function. See an example below.*
 
 ```cpp
 #include <ObjectButton.h>
@@ -149,7 +149,7 @@ void setup() {
 
 void loop() {
     /* Update logic encapsulated inside object;
-       internally button.onTick() method is called */
+       internally button.onTick() function is called */
     onClickListener.update();
 }
 
@@ -171,7 +171,7 @@ public:
     ...
 
 private:
-    // Implement methods from all inherited classes
+    // Implement functions from all inherited classes
     void onClick(ObjectButton &button) override;
 
     void onDoubleClick(ObjectButton &button) override;

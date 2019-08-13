@@ -1,9 +1,9 @@
-You can listen for events from several buttons in one listener. Even in the same method. Each callback method receives reference to `ObjectButton` instance, from which it can tell, which button was triggered.
+You can listen for events from several buttons in one listener. Even in the same function. Each callback function receives a reference to `ObjectButton` instance, from which it can tell, which button was triggered.
 
 ## Button ID
 Each `ObjectButton` instance has a button ID, which corresponds to input pin number used by the button.
 
-To get ID of a button, call `ObjectButton#getId()` method:
+To get ID of a button, call `ObjectButton#getId()` function:
 ```cpp
 int input_pin = 13;
 ObjectButton button = ObjectButton(input_pin);
@@ -74,4 +74,4 @@ void loop() {
 }
 ```
 
-Notice how we check in `onClick()` method, which button triggered the method.
+Notice how we check in `onClick()` function, by which button it was triggered.
